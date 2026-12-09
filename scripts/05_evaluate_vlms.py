@@ -3,8 +3,9 @@ Step 5 - Evaluate every VLM against the agronomist annotations (Table 4).
 
 Reports per model: accuracy for health status, disease category, disease,
 severity and confidence (plus macro-F1 and Cohen's kappa), and BLEU-4,
-ROUGE-L and TF-IDF cosine for the free-text fields. Also writes per-image
-correctness and confusion matrices.
+ROUGE-L and TF-IDF cosine for the free-text fields. The Table 4 layout adds
+the overall performance rank. Also writes per-image correctness and
+confusion matrices.
 
 Example
 -------
@@ -27,8 +28,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--input", default="outputs/VLM_Results.xlsx")
     ap.add_argument("--out", default="outputs/evaluation")
-    ap.add_argument("--text-field", choices=["reasoning", "visible_symptoms"], default="reasoning",
-                    help="free-text field reported in the Table 4 layout")
+    ap.add_argument("--text-field", choices=["visible_symptoms", "reasoning"], default="visible_symptoms",
+                    help="free-text field reported in the Table 4 layout (Table 4 uses visible_symptoms)")
     ap.add_argument("--header-row", type=int, default=1, help="0-based header row of each model sheet")
     args = ap.parse_args()
 
