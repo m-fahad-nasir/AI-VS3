@@ -1,5 +1,5 @@
 <h1 align="center">
-  🍅 AI-VS3
+  AI-VS3
 </h1>
 
 <h3 align="center">
@@ -10,9 +10,9 @@
 <div align="center">
   <a href="https://scholar.google.com/citations?user=g9gcbl0AAAAJ&hl=en&oi=ao">Muhammad Fahad Nasir</a> &nbsp;•&nbsp;
   <a href="https://scholar.google.com/citations?hl=en&user=fZkn9poAAAAJ">Mobeen Ur Rehman</a> &nbsp;•&nbsp;
-  Muhammad Shafay &nbsp;•&nbsp;
+  <a href="https://scholar.google.com/citations?hl=en&user=4Y2nHcsAAAAJ">Muhammad Shafay</a> &nbsp;•&nbsp;
   <a href="https://scholar.google.com/citations?user=bCC3kdUAAAAJ&hl=en">Irfan Hussain</a> &nbsp;•&nbsp;
-  Yusra Abdulrahman
+  <a href="https://scholar.google.com/citations?hl=en&user=1EUcNecAAAAJ">Yusra Abdulrahman
 </div>
 
 <p align="center">
@@ -38,7 +38,6 @@
 <div align="center">
 
 <img height="65" alt="Khalifa University" src="https://github.com/user-attachments/assets/f9af6b5d-b8f3-4ca9-9398-d1d01cea6262" />&nbsp;&nbsp;
-<img height="65" alt="KUCARS" src="https://github.com/user-attachments/assets/5dd33fad-d340-4fa4-b47b-6b2c3e44819a" />
 <!-- add a third logo here if needed -->
 
 </div>
@@ -59,9 +58,10 @@ are aggregated into an interpretable, plant-level **Health Index (HI)** that can
   structured prompt.
 - **Hierarchical Health Index**: disease-specific threat, spread potential, multi-image agreement and
   vertical canopy weighting, aggregated from image to canopy level to plant.
+  
 
 <p align="center">
-  <img src="assets/fig2_vs3_protocol.jpg" width="95%" alt="VS3 scouting protocol">
+  <img width="1118" height="642" alt="image" src="https://github.com/user-attachments/assets/27885a60-e413-482b-a346-82e16fb9ebb0" />
   <br>
   <sub><b>Vertical Stem-Stratified Scouting (VS3).</b> Three leaves are imaged at each of the High, Mid and
   Low canopy levels, giving nine structured observations per plant per session.</sub>
@@ -76,7 +76,7 @@ image. The crop is sent to a VLM together with a structured prompt, and the mode
 health status, disease category, disease, severity, confidence, visible symptoms and reasoning.
 
 <p align="center">
-  <img src="assets/fig4_vlm_framework.jpg" width="95%" alt="Multimodal VLM reasoning framework">
+  <img width="1250" height="620" alt="image" src="https://github.com/user-attachments/assets/abddaa93-2357-43e4-8154-2ded87650491" />
   <br>
   <sub><b>Multimodal reasoning pipeline:</b> leaf detection, structured agronomic prompting and VLM inference.</sub>
 </p>
@@ -85,7 +85,7 @@ health status, disease category, disease, severity, confidence, visible symptoms
 the three images of each canopy level and then across the three levels of the plant.
 
 <p align="center">
-  <img src="assets/fig5_health_index.png" width="80%" alt="Hierarchical Health Index framework">
+  <img width="1031" height="998" alt="image" src="https://github.com/user-attachments/assets/70c7dc76-f8de-4f0c-94a7-c141c1110356" />
   <br>
   <sub><b>Health Index aggregation:</b> disease threat, severity, spread, agreement and vertical canopy weighting.</sub>
 </p>
@@ -109,6 +109,7 @@ written to the `Scoring_Config` sheet of every output workbook.
 <p align="center">
   <a href="#"><img src="https://img.shields.io/badge/Download-Google%20Drive-4285F4?logo=googledrive&logoColor=white&style=for-the-badge" alt="Download from Google Drive"></a>
 </p>
+<img width="772" height="386" alt="image" src="https://github.com/user-attachments/assets/f38aa1d0-54f7-44ad-b493-5e63408bd787" />
 
 | | |
 |:--|:--|
@@ -120,7 +121,7 @@ written to the `Scoring_Config` sheet of every output workbook.
 | **Detection labels** | leaf bounding boxes, 70 / 30 train / validation split |
 
 <p align="center">
-  <img src="assets/fig3_temporal_examples.jpg" width="95%" alt="Temporal scouting example">
+  <img width="1634" height="797" alt="image" src="https://github.com/user-attachments/assets/4f55e462-dcba-4022-89bc-5a189e1904a4" />
   <br>
   <sub><b>One plant across four sessions.</b> Each session contributes nine canopy-stratified leaf images.</sub>
 </p>
@@ -165,10 +166,8 @@ symptoms with the agronomist's. Leaf detection: YOLOv11-L reaches mAP@50 = 0.993
 ### Health Index over time
 
 <p align="center">
-  <img src="assets/fig7_population_trend.png" width="70%" alt="Population-level Health Index">
-</p>
-<p align="center">
-  <img src="assets/fig8_trajectories.png" width="100%" alt="Plant-level Health Index trajectories">
+  <img width="1804" height="492" alt="image" src="https://github.com/user-attachments/assets/e9fc603d-0a62-4010-86bd-f6a89fcfd2fd" />
+
   <br>
   <sub>Mean Health Index fell from <b>0.789</b> (Week 1) to <b>0.685</b> (Week 4). The heatmap shows the
   trajectory of every plant, separating stable, declining, recovering and volatile stems.</sub>
