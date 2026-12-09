@@ -315,20 +315,38 @@ def evaluate_workbook(path: Path, header_row: int = 1) -> Tuple[pd.DataFrame, Di
     return pd.DataFrame(rows), per_image
 
 
-TABLE4_COLUMNS = {
+ACCURACY_COLUMNS = {
     "health_accuracy": "Health Status",
     "category_accuracy": "Disease Category",
     "disease_accuracy": "Disease",
     "severity_accuracy": "Severity",
     "confidence_accuracy": "Confidence",
-    "reasoning_bleu4": "BLEU-4",
-    "reasoning_rouge_l": "ROUGE-L",
-    "reasoning_cosine": "Cosine",
 }
+TEXT_METRIC_COLUMNS = {"bleu4": "BLEU-4", "rouge_l": "ROUGE-L", "cosine": "Cosine"}
 
 
-def table4(summary: pd.DataFrame, text_field: str = "reasoning") -> pd.DataFrame:
-    """Format the summary in the layout of manuscript Table 4."""
-    cols = {k.replace("reasoning", text_field): v for k, v in TABLE4_COLUMNS.items()}
+def overall_rank(table: pd.DataFrame) -> pd.Series:
+    """Overall performance rank of Table 4 (1 = best).
+
+    The mean of six ranks: one per accuracy column and one for the free-text
+    analysis, where the latter is the mean of the BLEU-4, ROUGE-L and cosine
+    ranks. Every metric is ranked in descending order (higher is better).
+    """
+    def rank(col: str) -> pd.Series:
+        return table[col].rank(ascending=False, method="min")
+
+    text_rank = pd.concat([rank(c) for c in TEXT_METRIC_COLUMNS.values()], axis=1).mean(axis=1)
+    ranks = pd.concat([rank(c) for c in ACCURACY_COLUMNS.values()] + [text_rank], axis=1)
+    return ranks.mean(axis=1).rank(method="min").astype(int)
+
+
+def table4(summary: pd.DataFrame, text_field: str = "visible_symptoms") -> pd.DataFrame:
+    """Format the summary in the layout of manuscript Table 4, including the overall rank.
+
+    ``text_field`` selects the free-text field scored with BLEU-4, ROUGE-L and
+    cosine similarity; Table 4 reports Visible Symptoms.
+    """
+    cols = {**ACCURACY_COLUMNS, **{f"{text_field}_{k}": v for k, v in TEXT_METRIC_COLUMNS.items()}}
     out = summary[["model"] + list(cols)].rename(columns={"model": "VLM", **cols})
+    out["Rank"] = overall_rank(out)
     return out.round(4).reset_index(drop=True)
